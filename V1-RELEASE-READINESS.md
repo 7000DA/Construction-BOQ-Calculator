@@ -1,14 +1,14 @@
 # V1 Release Readiness Review
 
-**Review date:** 2026-11-24  
+**Review date:** 2026-12-01  
 **Candidate:** Professional BOQ V1.0  
 **Branch:** `feature/professional-boq-v1`  
-**Release state:** NOT APPROVED — validation is in progress  
+**Release state:** NOT APPROVED — automated CI and PDF visual review passed; native Safari remains pending  
 **Production rule:** Do not merge this branch or change GitHub Pages publishing without explicit owner approval.
 
 ## Executive result
 
-The current V1 build has a useful engineering-estimating workflow and an extensive Chromium acceptance suite. The release review identified a vulnerable spreadsheet parser version in the initial candidate. The application and CI have now been updated to the official SheetJS 0.20.3 distribution, and upload-size limits plus security regression checks have been added. These changes still require a completed CI run before they can be treated as verified.
+The current V1 build has a useful engineering-estimating workflow and an extensive Chromium acceptance suite. The release review identified a vulnerable spreadsheet parser version in the initial candidate. The application and CI have now been updated to the official SheetJS 0.20.3 distribution, and upload-size limits plus security regression checks have been added. The latest CI run on candidate commit `916390cdba5a45850ba438e05163a639e0613163` completed successfully on 2026-12-01 (run `46608508323`). English and Arabic PDF previews were visually inspected; pagination, repeated table headers, long descriptions and RTL layout were present. Native Safari testing remains an explicit manual release gate.
 
 ## 1. Security and project-data protection
 
@@ -35,7 +35,7 @@ References:
 
 ## 2. Browser compatibility
 
-The CI workflow now includes a dedicated acceptance script with three targets:
+The CI workflow now includes a dedicated acceptance script with three targets. Latest verified run: [GitHub Actions run 46608508323](https://github.com/7000DA/Construction-BOQ-Calculator/actions/runs/46608508323) — success on `916390cdba5a45850ba438e05163a639e0613163`:
 
 | Target | Automated coverage | Interpretation |
 |---|---|---|
@@ -54,7 +54,7 @@ The existing Chromium suite also exercises import validation, project recovery, 
 | Excel export | Project metadata, section names, valid BOQ rows, exact decimal-derived line amounts and grand total. Values beyond Excel's 15-significant-digit numeric precision are exported as text to preserve digits. | Chromium suite verifies ordinary decimal output and high-precision text preservation. Cross-browser suite verifies the exported workbook can be read and contains the expected line amount. |
 | Excel import | First worksheet must contain one unambiguous Description, Unit, Quantity and Unit Rate column. Rows are previewed; invalid rows are identified and only valid rows are imported after confirmation. | Existing browser suite covers valid, invalid, ambiguous and corrupt workbook cases, including large-row import. Re-run after SheetJS upgrade. |
 | JSON backup | Full project snapshot, including metadata, sections and BOQ rows. | Existing suite covers backup, strict schema validation, malformed files, restore rollback when storage fails, and fresh-context persistence. |
-| PDF | Browser print layout; incomplete rows and controls are omitted, headings repeat, long descriptions wrap, and sections may paginate. | Chromium suite generates a real PDF and checks PDF signature, content and pagination. Human visual inspection of English and Arabic pages remains required for the final candidate. |
+| PDF | Browser print layout; incomplete rows and controls are omitted, headings repeat, long descriptions wrap, and sections may paginate. | Chromium suite generates real PDFs and checks PDF signature, content and pagination. English and Arabic page previews from the latest candidate were visually inspected on 2026-12-01: all four pages in each language rendered; table headers repeat; long descriptions wrap; incomplete rows and editing controls are omitted; grand totals and section counts appear. The Arabic report retains RTL alignment and readable currency/amount placement in the inspected pages. These are test-fixture reports, not a substitute for a user-specific production BOQ review. |
 
 Important: Excel's 15-significant-digit limit means a high-precision value exported as text will not behave as a numeric operand in Excel formulas. JSON remains the exact-value backup format.
 
@@ -99,15 +99,15 @@ Important: Excel's 15-significant-digit limit means a high-precision value expor
 - Retained the existing Chromium functional, stress, persistence, import/export and PDF suite.
 
 ### Required final sign-off
-- [ ] Latest CI workflow completes successfully on the exact candidate commit.
-- [ ] Edge acceptance job passes.
-- [ ] WebKit acceptance job passes; Safari manual gate is separately recorded.
+- [x] Latest CI workflow completes successfully on the exact candidate commit (`916390c`; run `46608508323`).
+- [x] Edge acceptance job passes (latest CI matrix run).
+- [x] WebKit acceptance job passes; [ ] native Safari manual gate is separately recorded.
 - [ ] Excel import/export and JSON backup/restore pass after the parser upgrade.
-- [ ] English and Arabic PDF pages are visually reviewed for the final candidate.
+- [x] English and Arabic PDF pages are visually reviewed for the final candidate (2026-12-01 artifact).
 - [ ] No unexpected console/page errors in the supported browser tests.
 - [ ] Owner explicitly approves V1.
 - [ ] Only after approval: prepare merge and production publishing as a separate action.
 
 ## Current status
 
-**Not release-ready until the updated CI result and manual Safari/PDF gates are reviewed.** No merge, release tag, or production deployment is authorized by this document.
+**Not release-ready until native Safari testing and owner approval are complete.** Automated CI and visual PDF review passed on candidate `916390c`. No merge, release tag, or production deployment is authorized by this document.

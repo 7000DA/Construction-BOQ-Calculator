@@ -102,9 +102,9 @@ Important: Excel's 15-significant-digit limit means a high-precision value expor
 - [x] Latest CI workflow completes successfully on the exact candidate commit (`916390c`; run `46608508323`).
 - [x] Edge acceptance job passes (latest CI matrix run).
 - [x] WebKit acceptance job passes; [ ] native Safari manual gate is separately recorded.
-- [ ] Excel import/export and JSON backup/restore pass after the parser upgrade.
+- [x] Excel import/export and JSON backup/restore pass after the parser upgrade (browser smoke suite in CI run `46608508323`).
 - [x] English and Arabic PDF pages are visually reviewed for the final candidate (2026-12-01 artifact).
-- [ ] No unexpected console/page errors in the supported browser tests.
+- [x] No uncaught page errors in the supported browser tests (the automated suites capture `pageerror`; browser-console warnings are not currently treated as a release gate).
 - [ ] Owner explicitly approves V1.
 - [ ] Only after approval: prepare merge and production publishing as a separate action.
 

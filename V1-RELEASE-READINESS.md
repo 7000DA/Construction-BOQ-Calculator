@@ -8,7 +8,7 @@
 
 ## Executive result
 
-The current V1 build has a useful engineering-estimating workflow and an extensive Chromium acceptance suite. The release review identified a vulnerable spreadsheet parser version in the initial candidate. The application and CI have now been updated to the official SheetJS 0.20.3 distribution, and upload-size limits plus security regression checks have been added. The latest CI run on candidate commit `916390cdba5a45850ba438e05163a639e0613163` completed successfully on 2026-12-01 (run `46608508323`). English and Arabic PDF previews were visually inspected; pagination, repeated table headers, long descriptions and RTL layout were present. Native Safari testing remains an explicit manual release gate.
+The current V1 build has a useful engineering-estimating workflow and an extensive Chromium acceptance suite. The release review identified a vulnerable spreadsheet parser version in the initial candidate. The application and CI have now been updated to the official SheetJS 0.20.3 distribution, and upload-size limits plus security regression checks have been added. The latest full CI run on candidate commit `4e49eef2cbc3bcf0b21189591058a6e1909949b3` completed successfully on 2026-12-01 (run `46610069951`). This run includes the accessibility regression assertions added to the BOQ table. English and Arabic PDF previews were visually inspected; pagination, repeated table headers, long descriptions and RTL layout were present. Native Safari testing remains an explicit manual release gate.
 
 ## 1. Security and project-data protection
 
@@ -35,7 +35,7 @@ References:
 
 ## 2. Browser compatibility
 
-The CI workflow now includes a dedicated acceptance script with three targets. Latest verified run: [GitHub Actions run 46608508323](https://github.com/7000DA/Construction-BOQ-Calculator/actions/runs/46608508323) — success on `916390cdba5a45850ba438e05163a639e0613163`:
+The CI workflow now includes a dedicated acceptance script with three targets. Latest verified run: [GitHub Actions run 46610069951](https://github.com/7000DA/Construction-BOQ-Calculator/actions/runs/46610069951) — success on `4e49eef2cbc3bcf0b21189591058a6e1909949b3`:
 
 | Target | Automated coverage | Interpretation |
 |---|---|---|
@@ -96,10 +96,10 @@ Important: Excel's 15-significant-digit limit means a high-precision value expor
 - Added 10 MiB JSON and 20 MiB Excel import limits.
 - Added static security regression assertions.
 - Added Edge and WebKit compatibility acceptance script and CI workflow step.
-- Retained the existing Chromium functional, stress, persistence, import/export and PDF suite.
+- Added accessible names to BOQ description, unit, quantity and rate inputs, plus explicit column scope on table headers; automated assertions cover these semantics.\n- Retained the existing Chromium functional, stress, persistence, import/export and PDF suite.
 
 ### Required final sign-off
-- [x] Latest CI workflow completes successfully on the exact candidate commit (`916390c`; run `46608508323`).
+- [x] Latest CI workflow completes successfully on the exact candidate commit (`4e49eef`; run `46610069951`).
 - [x] Edge acceptance job passes (latest CI matrix run).
 - [x] WebKit acceptance job passes; [ ] native Safari manual gate is separately recorded.
 - [x] Excel import/export and JSON backup/restore pass after the parser upgrade (browser smoke suite in CI run `46608508323`).
@@ -110,4 +110,4 @@ Important: Excel's 15-significant-digit limit means a high-precision value expor
 
 ## Current status
 
-**Not release-ready until native Safari testing and owner approval are complete.** Automated CI and visual PDF review passed on candidate `916390c`. No merge, release tag, or production deployment is authorized by this document.
+**Not release-ready until native Safari testing and owner approval are complete.** Automated CI and visual PDF review passed on candidate `4e49eef`. No merge, release tag, or production deployment is authorized by this document.

@@ -38,3 +38,11 @@
   .actions button{flex:1 1 135px;min-width:0}
   nav button{min-height:40px}
 }
+
+
+/* Final report polish: remove every editing control and isolate currency figures
+   from surrounding RTL text so amounts retain their intended reading order. */
+@media print{
+  #addSection,.section-head button,.add-item{display:none!important}
+  .rtl .amount,.rtl #grand,.rtl .section-total{direction:ltr;unicode-bidi:isolate}
+}

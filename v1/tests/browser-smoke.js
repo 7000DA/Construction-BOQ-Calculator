@@ -46,6 +46,10 @@ const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=u
     await first.locator(".add-item").click();
     const row = first.locator("tbody tr").nth(1);
     assert.equal(await row.locator(".item-no").textContent(), "02", "Item numbers should increment automatically within a section");
+    assert.equal(await row.locator("input.description").getAttribute("aria-label"), "Item 2 description", "BOQ description inputs must have unique, meaningful accessible names");
+    assert.equal(await row.locator("input.unit").getAttribute("aria-label"), "Item 2 unit", "BOQ unit inputs must have meaningful accessible names");
+    assert.equal(await row.locator("input.numeric").nth(0).getAttribute("aria-label"), "Item 2 quantity", "BOQ quantity inputs must have meaningful accessible names");
+    assert.ok((await first.locator("thead th").evaluateAll(headers => headers.every(header => header.scope === "col"))), "BOQ table headers must declare column scope");
     await row.locator("input.description").fill("Reinforced concrete");
     await row.locator("input.unit").fill("m3");
     assert.ok(!(await row.locator("input.description").evaluate(el => el.classList.contains("invalid-input"))), "Text descriptions must not be subjected to numeric validation");

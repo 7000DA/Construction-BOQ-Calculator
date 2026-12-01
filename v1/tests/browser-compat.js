@@ -77,6 +77,11 @@ const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=u
 
         await page.emulateMedia({ media: "print" });
         assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).display), "none", target.name + ": print stylesheet hides app navigation");
+        assert.equal(await page.locator("#addSection").evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides add-section control");
+        assert.equal(await page.locator(".section-head button").first().evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides section editing controls");
+        assert.equal(await page.locator(".add-item").first().evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides add-item control");
+        await page.locator("#lang").click();
+        assert.equal(await page.locator("#grand").evaluate(el => getComputedStyle(el).direction), "ltr", target.name + ": Arabic currency amount is isolated LTR");
         assert.equal(await page.locator(".section thead").first().evaluate(el => getComputedStyle(el).display), "table-header-group", target.name + ": print table headings repeat");
         await page.emulateMedia({ media: "screen" });
         assert.deepEqual(errors, [], target.name + ": no uncaught browser JavaScript errors");

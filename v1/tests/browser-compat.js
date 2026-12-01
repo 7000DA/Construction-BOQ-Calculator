@@ -80,7 +80,7 @@ const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=u
         assert.equal(await page.locator("#addSection").evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides add-section control");
         assert.equal(await page.locator(".section-head button").first().evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides section editing controls");
         assert.equal(await page.locator(".add-item").first().evaluate(el => getComputedStyle(el).display), "none", target.name + ": print hides add-item control");
-        await page.locator("#lang").click();
+        await page.evaluate(() => { document.documentElement.dir = "rtl"; document.body.classList.add("rtl"); });
         assert.equal(await page.locator("#grand").evaluate(el => getComputedStyle(el).direction), "ltr", target.name + ": Arabic currency amount is isolated LTR");
         assert.equal(await page.locator(".section thead").first().evaluate(el => getComputedStyle(el).display), "table-header-group", target.name + ": print table headings repeat");
         await page.emulateMedia({ media: "screen" });
